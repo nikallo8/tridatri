@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Три ДА Три — выездная химчистка мебели</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --bg-light: #f8fafc;
+      --bg-white: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent-soft: #e0f2fe;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-light);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Top Bar & Header */
+    .top-subbar {
+      background: var(--text-main);
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 6px 12px;
+      font-weight: 500;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 62px;
+      gap: 10px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .logo-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .header-btn {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .btn-outline {
+      background: var(--bg-white);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 32px 0 40px;
+      background: linear-gradient(180deg, #e0f2fe 0%, var(--bg-light) 100%);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--bg-white);
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 6vw, 3.3rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 14px;
+      max-width: 750px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .hero-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Strip Block */
+    .strip {
+      background: var(--bg-white);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 28px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .strip-icon {
+      display: inline-block;
+      color: var(--primary);
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .strip-subtitle {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .strip-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .strip-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .strip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .strip-item {
+      background: var(--bg-light);
+      padding: 13px 15px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* General Sections */
+    section {
+      padding: 52px 0;
+    }
+
+    .section-tag {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 28px;
+      font-size: 1rem;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .service-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-cat {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .service-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .service-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .service-price {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .select-service-btn {
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .price-disclaimer {
+      margin-top: 22px;
+      padding: 18px;
+      background: var(--bg-white);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Advantages */
+    .advantages-bg {
+      background: var(--bg-white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .adv-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .adv-pill {
+      background: var(--accent-soft);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .adv-card {
+      padding: 20px;
+      border-radius: var(--radius);
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+    }
+
+    .adv-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .adv-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--bg-white);
+      padding: 22px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .step-num {
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .step-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Order Form */
+    .order-wrapper {
+      background: var(--bg-white);
+      border-radius: 20px;
+      padding: 26px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.06);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: var(--bg-light);
+    }
+
+    .result-box {
+      margin-top: 18px;
+      padding: 16px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      display: none;
+    }
+
+    .result-box.active {
+      display: block;
+    }
+
+    .result-text {
+      white-space: pre-wrap;
+      font-size: 0.92rem;
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin: 10px 0;
+    }
+
+    .copy-status {
+      color: #059669;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .demo-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--text-main);
+      color: #94a3b8;
+      padding: 36px 0;
+      margin-top: 24px;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+🪑 Мягкая мебель
+Кресло
+
+
+1 800 ₽
+Выбрать
+
+🪟 Текстиль
+Шторы
+
+
+2 100 ₽
+Выбрать
+
+▦ Напольный текстиль
+Ковролин
+
+
+4 200 ₽
+Выбрать
+
+☁ Текстиль
+Тюль
+
+
+800 ₽
+Выбрать
+
+🪑 Мебель
+Стулья
+
+
+1 450 ₽
+Выбрать
+
+✨ Особый уход
+Кожаная мебель
+
+
+3 500 ₽
+Выбрать
+
+🛋 Мягкая мебель
+Угловой диван
+
+
+2 700 ₽
+Выбрать
+
+
+Нужна чистка замши или нестандартного изделия? Оставьте заявку — уточним возможность и стоимость индивидуально. Итоговая стоимость зависит от вида изделия и согласуется до начала работ.
+
+Три ДА Три
+Ваш дом — наша зона чистоты
+Мы создали сервис, чтобы профессиональная чистка была простой частью вашей жизни, а не отдельной поездкой и заботой.
+Выезд на дом
+Москва и МО
+Без выходных
+Экономим ваше время
+Не нужно везти мебель или текстиль в химчистку — мастер приезжает к вам.
+Работаем тогда, когда удобно
+Принимаем заявки круглосуточно, в выходные и праздничные дни.
+Бережный подход
+Используем профессиональное оборудование и проверенные гипоаллергенные средства.
+Честное ценообразование
+Показываем цены заранее и согласуем стоимость до начала выполнения заказа.
+Разные виды загрязнений
+Помогаем справиться с пятнами, запахами и шерстью домашних животных.
+Контроль качества
+Перед чисткой мастер проверяет материал и тестирует средство на незаметном участке.
+Всего три шага
+Как всё происходит
+От первого сообщения до чистой мебели — без лишних сложностей.
+01 / ЗАЯВКА
+Расскажите, что почистить
+Оставьте контакты и укажите нужную услугу. При необходимости приложите фото при общении с менеджером.
+02 / СОГЛАСОВАНИЕ
+Выберем удобное время
+Уточним детали заказа, согласуем стоимость и сообщим время приезда мастера.
+03 / ЧИСТКА
+Наслаждайтесь результатом
+Мастер приедет с оборудованием и выполнит чистку на месте с учётом особенностей материала.
+Оставьте заявку
+Пусть чистота начнётся с одного сообщения
+Заполните форму — она подготовит текст заявки, который можно скопировать и отправить менеджеру.
+Три ДА Три
+Выездная химчистка мебели на дому
+Москва и Московская область
+
+Ваше имя
+Телефон
+Что нужно почистить?
+Выберите услугу
+Диван — 2 300 ₽
+Ковёр — 1 200 ₽
+Кресло — 1 800 ₽
+Шторы — 2 100 ₽
+Ковролин — 4 200 ₽
+Тюль — 800 ₽
+Стулья — 1 450 ₽
+Кожаная мебель — 3 500 ₽
+Угловой диван — 2 700 ₽
+Замша / другое — уточнить стоимость
+
+Адрес или район
+Комментарий (необязательно)
+Подготовить заявку
+
+Демонстрационная форма сайта: заявка не отправляется автоматически. После заполнения вы сможете скопировать текст.
+
+Готовый текст заявки:
+
+Скопировать текст заявки
+✓ Текст скопирован! Теперь вставьте его в сообщение менеджеру.
+
+
+
+
+Три ДА Три 3×3
+Чистота приезжает к вам.
+Выездная химчистка мебели на дому
+
+Москва и Московская область · Круглосуточно
+
+function chooseService(serviceName) {
+const select = document.getElementById('serviceSelect');
+select.value = serviceName;
+document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+}
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+e.preventDefault();
+const name = document.getElementById('clientName').value.trim();
+const phone = document.getElementById('clientPhone').value.trim();
+const service = document.getElementById('serviceSelect').value;
+const address = document.getElementById('clientAddress').value.trim();
+const comment = document.getElementById('clientComment').value.trim();
+let message = Здравствуйте! Хочу заказать выездную химчистку «Три ДА Три».\n\n;
+message += • Имя: ${name}\n;
+message += • Телефон: ${phone}\n;
+message += • Услуга: ${service}\n;
+message += • Адрес / район: ${address};
+if (comment) {
+message += \n• Комментарий: ${comment};
+}
+document.getElementById('resultText').textContent = message;
+document.getElementById('resultBox').classList.add('active');
+document.getElementById('copyStatus').style.display = 'none';
+});
+function copyOrderText() {
+const text = document.getElementById('resultText').textContent;
+navigator.clipboard.writeText(text).then(() => {
+document.getElementById('copyStatus').style.display = 'block';
+});
+}
